@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Sourajit Mukherjee portfolio logo">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#25211d"/><stop offset="1" stop-color="#110f0d"/></linearGradient></defs>
+  <rect x="4" y="4" width="184" height="184" rx="44" fill="url(#bg)" stroke="#4f3c31" stroke-width="2"/>
+  <path d="M43 145h106" fill="none" stroke="#664132" stroke-width="2" stroke-linecap="round"/>
+  <text x="40" y="123" fill="#fff3e7" font-family="Georgia, serif" font-size="94" font-style="italic" font-weight="bold">S</text>
+  <circle cx="132" cy="116" r="10" fill="#ff4f2e"/>
+</svg>

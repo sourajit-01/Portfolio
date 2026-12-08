@@ -1,0 +1,131 @@
+.section.contact-section.portfolio-contact {
+  padding-block: clamp(78px, 8vw, 132px) clamp(50px, 6vw, 85px);
+  background: radial-gradient(ellipse at 56% 49%, #2c251d56 0%, transparent 66%) #151410;
+  --section-accent: var(--accent, #ff4f2e);
+  color: var(--paper);
+}
+.section.portfolio-contact .wrap,
+.site-footer.portfolio-footer .wrap {
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+}
+.section.portfolio-contact .wrap > div:first-child::before { content: none; }
+.section.portfolio-contact .display {
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-size: clamp(4.05rem, 7.6vw, 7.375rem);
+  font-weight: 550;
+  line-height: 1.01;
+  margin: 0;
+  letter-spacing: -.059em;
+  text-align: left;
+}
+.section.portfolio-contact .display em {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 380;
+  letter-spacing: -.058em;
+}
+.section.portfolio-contact .display::after {
+  content: '';
+  display: block;
+  width: clamp(66px, 8vw, 103px);
+  height: 2px;
+  margin-top: 24px;
+  background: linear-gradient(90deg, var(--section-accent), transparent);
+}
+.portfolio-contact .portfolio-contact-intro {
+  max-width: 60ch;
+  margin: 29px 0 0;
+  font-size: clamp(1rem, 1.38vw, 1.25rem);
+  color: #dcd1c2;
+}
+.portfolio-contact .portfolio-contact-form {
+  width: min(100%, 676px);
+  margin: clamp(35px, 4.1vw, 64px) auto 0;
+  padding: clamp(21px, 3vw, 38px);
+  border: 1px solid #3b342c;
+  border-radius: 19px;
+  background: linear-gradient(120deg, #26231f, #211e1a);
+}
+.portfolio-contact-field + .portfolio-contact-field { margin-top: 22px; }
+.portfolio-contact-field label { display: block; margin: 0 0 8px; color: #ddd1c1; font-size: .94rem; font-weight: 520; }
+.portfolio-contact-field label span { color: var(--section-accent); }
+.portfolio-contact-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 14px;
+  border: 1px solid #494037;
+  border-radius: 10px;
+  background: #1c1a17;
+  color: #f5eee3;
+  font: inherit;
+}
+.portfolio-contact-field textarea { min-height: 146px; resize: vertical; }
+.portfolio-contact-field :is(input, textarea)::placeholder { color: #b5a999; opacity: 1; }
+.portfolio-contact .portfolio-contact-help,
+.portfolio-contact .portfolio-contact-status { margin-top: 9px; font-size: .78rem; line-height: 1.55; }
+.portfolio-contact .portfolio-contact-help { color: #c0b3a3; }
+.portfolio-contact .portfolio-contact-status { color: #ffa28b; }
+.portfolio-contact .portfolio-contact-submit {
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 30px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  background: #a63816;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.portfolio-contact .portfolio-contact-submit:hover { background: #b9451e; }
+.portfolio-contact .portfolio-contact-direct { display: grid; justify-items: center; margin: 21px auto 0; }
+.portfolio-contact-address { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; color: #d2c7b9; font-size: .875rem; }
+.portfolio-contact-address a { overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: #77685a; text-underline-offset: .28em; }
+.portfolio-contact-address a:hover { color: var(--paper); text-decoration-color: var(--section-accent); }
+.portfolio-contact-address button, .portfolio-footer-top { display: grid; place-items: center; border: 1px solid #4b4137; border-radius: 50%; background: transparent; color: inherit; }
+.portfolio-contact-address button { width: 35px; height: 35px; }
+.portfolio-contact-address button:hover { background: #2b251f; color: #ff9b84; }
+.site-footer.portfolio-footer {
+  background: radial-gradient(ellipse at 11% 21%, #2e292284, transparent 68%) #171612;
+  color: #c1b6a8;
+  border-top: 1px solid #342d26;
+  padding: 0;
+}
+.site-footer.portfolio-footer .wrap {
+  position: relative;
+  padding-block: clamp(64px, 7.2vw, 122px) clamp(105px, 10vw, 150px);
+}
+.site-footer.portfolio-footer .signature-end { padding: 0 0 clamp(33px, 5.1vw, 76px); border-bottom: 1px solid #3a3128; text-align: center; }
+.site-footer.portfolio-footer .footer-signature {
+  max-width: 100%;
+  display: inline-block;
+  transform: none;
+  font-family: Allura, cursive;
+  font-size: clamp(2.1rem, 12vw, 12rem);
+  font-weight: 400;
+  line-height: .84;
+  letter-spacing: -.035em;
+  color: var(--accent, #ff4f2e);
+}
+.site-footer.portfolio-footer .footer-signature::after { content: none; }
+.site-footer.portfolio-footer .footer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  border-top: 0;
+  padding: 0;
+  margin-top: clamp(40px, 6vw, 88px);
+}
+.site-footer.portfolio-footer .footer-grid h2 { margin: 0 0 17px; color: #ece0d3; font-size: 1.06rem; font-weight: 560; letter-spacing: -.02em; }
+.site-footer.portfolio-footer :is(.footer-links, .footer-social) { display: flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 1px; }
+.site-footer.portfolio-footer :is(.footer-links, .footer-social) a { padding: 4px 0; color: inherit; font-family: inherit; font-size: .82rem; letter-spacing: .025em; font-weight: 520; }
+.site-footer.portfolio-footer :is(.footer-links, .footer-social) a:hover { color: #ff987f; }
+.site-footer.portfolio-footer .portfolio-footer-time .local-time { color: inherit; font-size: .9rem; letter-spacing: .035em; }
+.site-footer.portfolio-footer .portfolio-footer-time .local-time i { display: none; }
+.site-footer.portfolio-footer .portfolio-footer-top { position: absolute; right: 0; bottom: clamp(24px, 4vw, 58px); width: 46px; height: 46px; background: #26211b; color: #e9ddcf; }
+.site-footer.portfolio-footer .portfolio-footer-top:hover { background: #383026; }
+@media (max-width: 600px) {
+  .section.portfolio-contact .display { font-size: clamp(3.55rem, 13vw, 5.05rem); }
+  .site-footer.portfolio-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+  .site-footer.portfolio-footer .footer-grid h2 { margin-bottom: 9px; font-size: .95rem; }
+}
