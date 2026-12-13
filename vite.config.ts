@@ -5,7 +5,18 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { appProjects } from './src/project-data'
 
-const routePages = appProjects.map(({ slug, name, description }) => ({ slug, name, description }))
+const routePages = [
+  ...appProjects.map(({ slug, name, description }) => ({
+    path: `projects/${slug}`,
+    title: `${name} Case Study | Sourajit Mukherjee`,
+    description,
+  })),
+  {
+    path: 'resume',
+    title: 'Résumé | Sourajit Mukherjee',
+    description: 'View or download Sourajit Mukherjee’s résumé.',
+  },
+]
 
 function escapeAttribute(value: string) {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -18,15 +29,14 @@ function portfolioRoutes(): Plugin {
     async closeBundle() {
       const output = resolve('dist')
       const home = await readFile(resolve(output, 'index.html'), 'utf8')
-      for (const { slug, name, description } of routePages) {
-        const route = resolve(output, 'projects', slug)
+      for (const { path, title, description } of routePages) {
+        const route = resolve(output, path)
         await mkdir(route, { recursive: true })
-        const title = `${name} Case Study | Sourajit Mukherjee`
         const html = home
           .replace(/<title>.*?<\/title>/, `<title>${escapeAttribute(title)}</title>`)
           .replace(/(<meta (?:name|property)="(?:description|og:description)" content=")[^"]+/g, `$1${escapeAttribute(description)}`)
           .replace(/(<meta property="og:title" content=")[^"]+/, `$1${escapeAttribute(title)}`)
-          .replace(/(<link rel="canonical" href=")(https:\/\/[^/"]+)\/"/, `$1$2/projects/${slug}/"`)
+          .replace(/(<link rel="canonical" href=")(https:\/\/[^/"]+)\/"/, `$1$2/${path}/"`)
         await writeFile(resolve(route, 'index.html'), html)
       }
       const missing = home.replace(/<title>.*?<\/title>/, '<title>Page not found | Sourajit Mukherjee</title>')

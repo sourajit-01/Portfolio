@@ -11,6 +11,7 @@ import { PointerRing } from './pointer-ring'
 import { Home } from './home'
 import { appProjects, appProjectPath } from './project-data'
 import { AppCaseStudy } from './projects'
+import { Resume } from './resume'
 import { Footer, Navbar } from './ui'
 
 const path = window.location.pathname.replace(/\/+$/, '')
@@ -29,7 +30,7 @@ function App() {
     <PointerRing />
     <Navbar home={home} caseStudy={Boolean(project)} />
     <main id="main" tabIndex={-1}>
-      {home ? <Home /> : project ? <AppCaseStudy project={project} /> : <section className="section missing-page"><div className="wrap">
+      {home ? <Home /> : path === '/resume' ? <Resume /> : project ? <AppCaseStudy project={project} /> : <section className="section missing-page"><div className="wrap">
         <h1 className="display">Page <em>not found.</em></h1>
         <a className="button button-primary" href="/">Go to homepage</a>
       </div></section>}

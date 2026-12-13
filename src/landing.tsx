@@ -29,7 +29,7 @@ export function Hero() {
           <div className="actions hero-actions">
             <a className="button button-primary hero-projects" href="#projects">Projects <ArrowDown size={15} aria-hidden="true"/></a>
             <a className="button hero-contact" href="#contact">Contact <ArrowUpRight size={16} aria-hidden="true"/></a>
-            <a className="button hero-resume" href="/Sourajit-Mukherjee-Resume.pdf" target="_blank" rel="noreferrer" aria-label="Résumé, view PDF in a new tab">Résumé <FileText size={15} aria-hidden="true"/></a>
+            <a className="button hero-resume" href="/resume/" target="_blank" rel="noreferrer" aria-label="Résumé, opens in a new tab">Résumé <FileText size={15} aria-hidden="true"/></a>
           </div>
         </motion.div>
       </motion.div>

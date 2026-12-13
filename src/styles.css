@@ -97,6 +97,7 @@ h1, h2, h3, h4 { letter-spacing: -.052em; }
 .dark { color: var(--paper); background: var(--dark); --section-muted: var(--dark-muted); --section-line: var(--dark-line); --section-accent: var(--peach); }
 .section:not(.dark), .case-content { --section-accent: var(--rust); --section-muted: var(--muted); --section-line: var(--line); }
 .section + .section { border-top: 1px solid var(--section-line); }
+.resume-preview { display: block; width: min(100%, 760px); height: auto; margin-top: clamp(20px, 4vw, 36px); border: 1px solid var(--line); }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--section-accent); margin: 0 0 12px; }
 .eyebrow::before { content: ''; display: inline-block; width: 25px; height: 1px; background: currentColor; }
 .display { margin: 0 0 clamp(27px, 4.6vw, 58px); font-weight: 690; line-height: .97; font-size: clamp(3rem, 6.15vw, 6.25rem); letter-spacing: -.078em; }
