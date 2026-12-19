@@ -145,6 +145,7 @@
 .editorial-journey > h3 { text-align: center; margin-bottom: clamp(43px, 6.7vw, 91px); }
 .editorial-journey-list {
   --axis-gap: clamp(30px, 5vw, 72px);
+  --journey-axis: 50%;
   position: relative;
   list-style: none;
   padding: 0;
@@ -154,7 +155,7 @@
 .editorial-journey-list::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 50%;
+  inset: 0 auto 0 var(--journey-axis);
   width: 1px;
   background: var(--dark-line, #484039);
   transform: translateX(-50%);
@@ -236,6 +237,28 @@
   letter-spacing: .02em;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .editorial-journey-list::before {
+    background: linear-gradient(
+      to bottom,
+      var(--about-accent) var(--journey-progress, 0%),
+      var(--dark-line, #484039) var(--journey-progress, 0%)
+    );
+  }
+  .editorial-journey-list::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: var(--journey-progress, 0%);
+    left: var(--journey-axis);
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--about-accent);
+    border-radius: 50%;
+    background: #ffe7cd;
+    box-shadow: 0 0 8px 2px var(--about-accent), 0 0 23px 5px #ff4f2e86;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
   .editorial-journey-list[data-reveal] .editorial-journey-card {
     transition: opacity .47s ease, transform .56s cubic-bezier(.21,.72,.24,1);
   }
@@ -306,8 +329,7 @@
   .editorial-about-grid, .editorial-process { grid-template-columns: 1fr; }
   .editorial-about-art { justify-self: center; width: min(100%, 350px); }
   .editorial-journey > h3 { text-align: left; }
-  .editorial-journey-list { padding-left: 19px; }
-  .editorial-journey-list::before { left: 3px; }
+  .editorial-journey-list { --journey-axis: 3px; padding-left: 19px; }
   .editorial-journey-list > li { display: block; margin-bottom: 25px; }
   .editorial-journey-list > li::before { left: -16px; top: 10px; }
   .editorial-journey-list .editorial-journey-date { display: block; margin-bottom: 8px; text-align: left !important; font-size: .78rem; }

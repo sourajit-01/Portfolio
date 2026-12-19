@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform, type MotionStyle } from 'framer-motion'
 import './portfolio-about.css'
 
 const journey = [
@@ -39,6 +40,12 @@ const process = [
 
 function Journey() {
   const list = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: list,
+    offset: ['start 58%', 'end 58%'],
+  })
+  const progress = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+
   useEffect(() => {
     const target = list.current
     if (!target || !('IntersectionObserver' in window)) return
@@ -57,7 +64,7 @@ function Journey() {
 
   return <section id="education" className="editorial-journey" aria-labelledby="education-title">
     <h3 className="editorial-title" id="education-title">The <em>path</em> so far.</h3>
-    <ol className="editorial-journey-list" ref={list}>
+    <motion.ol className="editorial-journey-list" ref={list} style={{ '--journey-progress': progress } as MotionStyle}>
       {journey.map(item => <li key={item.date}>
         <span className="editorial-journey-date">{item.date}</span>
         <div className="editorial-journey-card">
@@ -67,7 +74,7 @@ function Journey() {
           {item.note && <p className="editorial-journey-note">{item.note}</p>}
         </div>
       </li>)}
-    </ol>
+    </motion.ol>
   </section>
 }
 

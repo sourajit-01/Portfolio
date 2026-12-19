@@ -25,6 +25,8 @@ export const navigation = [
 export const social = {
   GitHub: 'https://github.com/sourajit-01',
   LinkedIn: 'https://www.linkedin.com/in/sourajit-mukherjee-479253354/',
+  X: 'https://x.com/sourajit_01',
+  Instagram: 'https://www.instagram.com/sourajit.01/',
   LeetCode: 'https://leetcode.com/u/sourajit_01/',
 }
 

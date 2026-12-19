@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { LocalTime, ScrollCue } from './ui'
+import { ScrollCue, SocialLinks } from './ui'
 
 export function Hero() {
   const hero = useRef<HTMLElement>(null)
@@ -35,7 +35,7 @@ export function Hero() {
       </motion.div>
     </div>
     <div className="hero-bottom wide-wrap">
-      <LocalTime/>
+      <SocialLinks/>
       <ScrollCue/>
     </div>
   </section>

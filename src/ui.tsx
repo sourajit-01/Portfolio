@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpRight, Linkedin } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { siGithub, siLeetcode } from 'simple-icons'
 import { social } from './data'
@@ -9,24 +9,34 @@ export function External(props: ComponentPropsWithoutRef<'a'>) {
   return <a {...props} target="_blank" rel="noopener noreferrer" />
 }
 
-export function BrandIcon({ icon, size = 19 }: { icon: { path: string }; size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>
+export function BrandIcon({ icon, size = 19 }: { icon: { path: string; viewBox?: string }; size?: number }) {
+  return <svg width={size} height={size} viewBox={icon.viewBox ?? '0 0 24 24'} fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>
 }
 
-export function SocialIcon({ name }: { name: keyof typeof social }) {
-  if (name === 'GitHub') return <BrandIcon icon={siGithub} />
-  if (name === 'LeetCode') return <BrandIcon icon={siLeetcode} />
-  return <Linkedin size={19} aria-hidden="true" />
+const socialIcons = {
+  GitHub: siGithub,
+  LinkedIn: {
+    // Font Awesome Free 6.7.2, © 2024 Fonticons, Inc., CC BY 4.0 (https://fontawesome.com/license/free).
+    // Crop the blank area below the original mark to align it with the other icons.
+    viewBox: '0 0 448 448',
+    path: 'M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z',
+  },
+  LeetCode: siLeetcode,
+}
+const landingSocialNames = ['GitHub', 'LinkedIn'] as const
+
+export function SocialIcon({ name }: { name: keyof typeof socialIcons }) {
+  return <BrandIcon icon={socialIcons[name]} />
 }
 
 export function SocialLinks() {
-  return <div className="social-links" aria-label="Social profiles">
-    {Object.entries(social).map(([name, url]) => (
-      <External className="icon-link" key={name} href={url} aria-label={name} title={name}>
-        <SocialIcon name={name as keyof typeof social} />
+  return <nav className="social-links hero-socials" aria-label="Social profiles">
+    {landingSocialNames.map(name => (
+      <External className="icon-link" key={name} href={social[name]} aria-label={name} title={name}>
+        <SocialIcon name={name} />
       </External>
     ))}
-  </div>
+  </nav>
 }
 
 export function anchor(id: string, home: boolean) {
@@ -93,12 +103,7 @@ export function ScrollCue() {
 }
 
 export function Footer({ home }: { home: boolean }) {
-  const socialLinks = [
-    ['LinkedIn','https://www.linkedin.com/in/sourajit-mukherjee-479253354/'],
-    ['GitHub','https://github.com/sourajit-01'],
-    ['X','https://x.com/sourajit_01'],
-    ['Instagram','https://www.instagram.com/sourajit.01/'],
-  ] as const
+  const footerSocialNames = ['LinkedIn', 'GitHub', 'X', 'Instagram'] as const
   return <footer className="site-footer portfolio-footer">
     <div className="wrap">
       <div className="signature-end"><Reveal><a className="footer-signature" href={anchor('home',home)} aria-label="Sourajit Mukherjee, home">Sourajit Mukherjee</a></Reveal></div>
@@ -107,7 +112,7 @@ export function Footer({ home }: { home: boolean }) {
           {([['about','About'],['skills','Toolkit'],['projects','Work'],['contact','Contact']] as const).map(([id,label]) => <a key={id} href={anchor(id,home)}>{label}</a>)}
         </div></nav>
         <nav aria-label="Footer social profiles"><h2>Socials</h2><div className="footer-social">
-          {socialLinks.map(([name,url]) => <External key={name} href={url}>{name}</External>)}
+          {footerSocialNames.map(name => <External key={name} href={social[name]}>{name}</External>)}
         </div></nav>
         <div className="portfolio-footer-time"><h2>Local time</h2><LocalTime /></div>
       </div>

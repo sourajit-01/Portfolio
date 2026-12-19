@@ -53,7 +53,20 @@ h1,h2,h3,h4 { letter-spacing:-.048em }
 .hero .hero-resume {color:var(--ink);background:transparent;border-color:#817365}
 .hero .hero-resume:hover {background:#eee3d3}
 .hero-bottom {display:flex;justify-content:space-between;gap:15px;padding-block:10px;min-height:64px;border-color:#c4b5a2}
-.hero-bottom .local-time {display:flex;gap:7px;align-items:center;font-size:.72rem;letter-spacing:.045em;font-weight:520;color:#4a4239;}
+.hero-socials {gap:8px}
+.hero-bottom .hero-socials .icon-link {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+}
+.hero-bottom .hero-socials .icon-link:hover {color:var(--rust)}
+.hero-socials .icon-link svg {width:25px;height:25px}
+@media (max-width:480px) {
+  .hero-bottom {flex-direction:column;justify-content:center;gap:8px}
+}
 .local-time > i {width:5px;height:5px;border-radius:50%;background:var(--accent);}
 .scroll-cue {font-size:.82rem;color:#453b32;gap:8px}
 .scroll-cue svg {animation:scroll-cue-float 2.6s ease-in-out infinite;}
