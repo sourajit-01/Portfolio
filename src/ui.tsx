@@ -103,7 +103,7 @@ export function ScrollCue() {
 }
 
 export function Footer({ home }: { home: boolean }) {
-  const footerSocialNames = ['LinkedIn', 'GitHub', 'X', 'Instagram'] as const
+  const footerSocialNames = ['LinkedIn', 'GitHub', 'X', 'Instagram', 'Linktree'] as const
   return <footer className="site-footer portfolio-footer">
     <div className="wrap">
       <div className="signature-end"><Reveal><a className="footer-signature" href={anchor('home',home)} aria-label="Sourajit Mukherjee, home">Sourajit Mukherjee</a></Reveal></div>

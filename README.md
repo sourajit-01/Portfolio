@@ -77,4 +77,4 @@ Vite generates the production site in `dist/`. For Vercel, use the Vite preset w
 
 ## 🤝 Connect
 
-[Live Portfolio](https://sourajit-dev.vercel.app/) · [GitHub](https://github.com/sourajit-01)
+[Live Portfolio](https://sourajit-dev.vercel.app/) · [GitHub](https://github.com/sourajit-01) · [LinkedIn](https://www.linkedin.com/in/sourajit-mukherjee-479253354/) · [Linktree](https://linktr.ee/sourajit.01)

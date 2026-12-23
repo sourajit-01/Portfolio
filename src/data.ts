@@ -27,6 +27,7 @@ export const social = {
   LinkedIn: 'https://www.linkedin.com/in/sourajit-mukherjee-479253354/',
   X: 'https://x.com/sourajit_01',
   Instagram: 'https://www.instagram.com/sourajit.01/',
+  Linktree: 'https://linktr.ee/sourajit.01',
   LeetCode: 'https://leetcode.com/u/sourajit_01/',
 }
 
